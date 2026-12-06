@@ -5,6 +5,13 @@ st.set_page_config(
     page_title="Afiliado Inteligente PRO",
     page_icon="🚀"
 )
+import hmac
+
+senha = st.text_input("Digite sua senha de acesso", type="password")
+
+if not hmac.compare_digest(senha, st.secrets["APP_PASSWORD"]):
+    st.info("Digite a senha correta para acessar.")
+    st.stop()
 
 st.title("🚀 Afiliado Inteligente PRO")
 st.subheader("Seu assistente de marketing digital")
