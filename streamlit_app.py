@@ -61,5 +61,8 @@ if st.button("Gerar campanha"):
             st.success("Campanha criada!")
             st.markdown(resposta.text)
 
-        except Exception:
-            st.error("Não foi possível gerar a campanha. Verifique a configuração da API.")
+           
+        except Exception as e:
+            st.error(f"Tipo do erro: {type(e).__name__}")
+            st.error(f"Código do erro: {getattr(e, 'code', 'Indisponível')}")
+        
